@@ -1,0 +1,4 @@
+[install]
+# Exact pins. Hoisted, so Alchemy and its test harness resolve one copy.
+exact = true
+linker = "hoisted"

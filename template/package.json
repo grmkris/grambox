@@ -1,0 +1,41 @@
+{
+  "name": "grambox-tg",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "deploy": "bun scripts/deploy.ts",
+    "tg:setup": "bun scripts/tg-setup.ts",
+    "tg:backfill": "bun scripts/tg-backfill.ts",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run --exclude \"**/*.native.test.ts\"",
+    "test:native": "bun run build:web && ALCHEMY_TEST_DEV=1 bun test test/Journey.native.test.ts"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "catalog:",
+    "@alchemy.run/test": "catalog:",
+    "@cloudflare/workers-types": "catalog:",
+    "@effect/platform-bun": "catalog:",
+    "@effect/platform-node": "catalog:",
+    "@effect/sql-d1": "catalog:",
+    "@effect/ui": "catalog:",
+    "@effect/ui-kit": "catalog:",
+    "@effect/vitest": "catalog:",
+    "@simplewebauthn/browser": "catalog:",
+    "@simplewebauthn/server": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "@yielded/auth": "catalog:",
+    "@yielded/auth-persistence-drizzle": "catalog:",
+    "@yielded/auth-simplewebauthn": "catalog:",
+    "alchemy": "catalog:",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

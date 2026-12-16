@@ -1,0 +1,88 @@
+{
+  "name": "grambox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-contained drop-in Cloudflare Telegram HQ archive, cross-app notify hub, and OAuth 2.1 /mcp server template — copy template/ into apps/tg/ and deploy to your own Cloudflare account.",
+  "license": "MIT",
+  "workspaces": {
+    "packages": [
+      "template"
+    ],
+    "catalog": {
+      "effect": "4.2.1",
+      "@effect/platform-bun": "4.2.1",
+      "@effect/platform-node": "4.2.1",
+      "@effect/sql-d1": "4.2.1",
+      "@effect/vitest": "4.2.1",
+      "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82",
+      "@effect/ui-kit": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82",
+      "@simplewebauthn/browser": "14.0.0",
+      "@simplewebauthn/server": "14.1.0",
+      "@yielded/auth": "0.1.0-beta.50",
+      "@yielded/auth-persistence-drizzle": "0.1.0-beta.50",
+      "@yielded/auth-simplewebauthn": "0.1.0-beta.50",
+      "drizzle-orm": "1.0.0-rc.6",
+      "alchemy": "2.0.0-beta.88",
+      "@alchemy.run/cloudflare": "2.0.0-beta.88",
+      "@alchemy.run/test": "2.0.0-beta.88",
+      "@cloudflare/workers-types": "5.20261203.1",
+      "@types/bun": "1.4.5",
+      "@types/node": "26.6.11",
+      "tailwindcss": "4.3.5",
+      "@tailwindcss/vite": "4.3.5",
+      "typescript": "7.0.2",
+      "vite": "8.4.1",
+      "vitest": "5.1.2"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "format": "oxfmt -c oxfmt.config.ts --write",
+    "format:check": "oxfmt -c oxfmt.config.ts --check",
+    "lint": "bun tools/oxlint.ts -c oxlint.config.ts . --max-warnings 0",
+    "typecheck": "bun tools/typecheck.ts",
+    "typecheck:tsrs": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p template/tsconfig.json",
+    "typecheck:tsc": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p template/tsconfig.json",
+    "canaries:check": "bun tools/checker-canaries.ts",
+    "unused:check": "knip --no-progress",
+    "duplicates:check": "jscpd --config .jscpd.json",
+    "build": "bun run --cwd template build:web",
+    "test:unit": "bun run --cwd template test:unit",
+    "test:native": "bun run --cwd template test:native",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run typecheck:tsrs && bun run typecheck:tsc && bun run canaries:check && bun run unused:check && bun run duplicates:check && bun run build && bun run test:unit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "catalog:",
+    "@effect/tsgo": "0.74.2",
+    "@oxlint/plugins": "1.96.0",
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "effect": "catalog:",
+    "jscpd": "5.4.3",
+    "knip": "6.53.0",
+    "lefthook": "2.2.2",
+    "oxc-parser": "0.161.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-plugin-complexity": "4.2.0",
+    "tsrs": "7.1.0-beta.tsrs6",
+    "typescript": "catalog:"
+  },
+  "overrides": {
+    "@effect/platform-browser": "4.2.1",
+    "@effect/platform-bun": "4.2.1",
+    "@effect/platform-node": "4.2.1",
+    "@effect/platform-node-shared": "4.2.1",
+    "@effect/vitest": "4.2.1",
+    "effect": "4.2.1",
+    "workerd": "1.20261203.1"
+  },
+  "packageManager": "bun@1.4.5",
+  "patchedDependencies": {
+    "@yielded/auth@0.1.0-beta.50": "patches/@yielded%2Fauth@0.1.0-beta.50.patch"
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "workerd"
+  ]
+}

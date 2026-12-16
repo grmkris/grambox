@@ -1,0 +1,9 @@
+{
+  "threshold": 0,
+  "minLines": 8,
+  "minTokens": 50,
+  "format": ["typescript"],
+  "path": ["template", "tools"],
+  "ignore": ["**/node_modules/**", "**/dist/**", "**/.alchemy/**"],
+  "reporters": ["console"]
+}
