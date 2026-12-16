@@ -1,5 +1,5 @@
 /** Root `@effect/ui` Grambox Lean Ops & Archive SPA. */
-import { Html } from '@effect/ui/html'
+import { Html } from 'effect/ui/html'
 import { AppMessage, AppModel, initialModel } from './AppModel.ts'
 import {
   CreateNotifyTokenCmd,

@@ -1,5 +1,5 @@
 /** Chronological Telegram archive feed with FTS5 search, inline R2 audio/photo/video players, and triage controls. */
-import { Button } from '@effect/ui-kit'
+import { Button } from 'effect/ui/kit'
 import type { AttachmentView, MessageView } from '../../../src/Model.ts'
 import { AppMessage, type AppModel } from '../AppModel.ts'
 import type { GramH } from './Sidebar.ts'

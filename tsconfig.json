@@ -56,13 +56,14 @@
         "allowedUnstableApis": [
           "@effect/platform-bun",
           "@effect/platform-node",
-          "@effect/ui",
-          "@effect/ui-kit",
           "@effect/vitest",
           "effect/http",
           "effect/http-api",
           "effect/rpc",
-          "effect/crypto"
+          "effect/crypto",
+          "effect/ui",
+          "effect/ui/html",
+          "effect/ui/kit"
         ],
         "overrides": [
           {

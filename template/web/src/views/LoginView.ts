@@ -1,5 +1,5 @@
 /** Sign-in view powered by `@yielded/auth`: WebAuthn Passkeys + 6-digit Email OTP code. */
-import { Button } from '@effect/ui-kit'
+import { Button } from 'effect/ui/kit'
 import { AppMessage, type AppModel } from '../AppModel.ts'
 import type { GramH } from './Sidebar.ts'
 

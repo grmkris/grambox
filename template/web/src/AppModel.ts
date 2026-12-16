@@ -1,5 +1,5 @@
 /** Effect Schema state model and message union for the `@effect/ui` Grambox Lean Ops & Archive SPA. */
-import { UiSchema } from '@effect/ui'
+import { UiSchema } from 'effect/ui'
 import { Schema } from 'effect'
 import {
   MessageStatusSchema,

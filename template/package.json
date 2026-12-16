@@ -19,8 +19,6 @@
     "@effect/platform-bun": "catalog:",
     "@effect/platform-node": "catalog:",
     "@effect/sql-d1": "catalog:",
-    "@effect/ui": "catalog:",
-    "@effect/ui-kit": "catalog:",
     "@effect/vitest": "catalog:",
     "@simplewebauthn/browser": "catalog:",
     "@simplewebauthn/server": "catalog:",

@@ -1,5 +1,5 @@
 /** Lean Ops & Settings modal: Bot/Webhook health, Notify Bearer Tokens, Passkeys, and Connected OAuth MCP Apps. */
-import { Button } from '@effect/ui-kit'
+import { Button } from 'effect/ui/kit'
 import { AppMessage, type AppModel, type OpsTab } from '../AppModel.ts'
 import type { GramH } from './Sidebar.ts'
 

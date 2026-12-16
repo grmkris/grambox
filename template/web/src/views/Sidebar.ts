@@ -1,6 +1,6 @@
 /** Left navigation rail: workspace header, topic list with open-count badges, quick filters, and Ops/Sign-out controls. */
-import type { Html } from '@effect/ui/html'
-import { Button } from '@effect/ui-kit'
+import type { Html } from 'effect/ui/html'
+import { Button } from 'effect/ui/kit'
 import type { TopicView } from '../../../src/Model.ts'
 import { AppMessage, type AppModel } from '../AppModel.ts'
 
