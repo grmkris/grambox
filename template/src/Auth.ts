@@ -102,25 +102,28 @@ const makePasskeyClaimsLayer = (db: D1Database) =>
 const passkeyActionEvidenceLayer = Layer.succeed(
   Passkey.PasskeyActionEvidence,
   Passkey.PasskeyActionEvidence.of({
-    verify: ({ invocation }) =>
+    verify: ({ invocation, challenge }) =>
       Effect.gen(function* () {
-        if (!('subjectId' in invocation)) return yield* Passkey.PasskeyActionRequired.make({})
+        if (!('subjectId' in invocation) || invocation.subjectId !== challenge.revision.subjectId) {
+          return yield* Passkey.PasskeyActionRequired.make({})
+        }
         const now = yield* DateTime.now
-        const flowId = Sessions.AuthenticationFlowId.make(randomId())
-        const digest = yield* Effect.tryPromise({
-          try: () => sha256Hex(`pk-act:${invocation.subjectId}:${flowId}`),
-          catch: () => Passkey.PasskeyUnavailable.make({}),
-        })
         const credId = `email-otp:${invocation.subjectId}`
+        const credentials = challenge.revision.credentials.some((item) => item.credentialId === credId)
+          ? challenge.revision.credentials
+          : [
+              ...challenge.revision.credentials,
+              { credentialId: credId, revision: Sessions.SecurityRevision.make('rev-1') },
+            ]
         return {
           evidence: Sessions.AuthenticationEvidence.make({
             revision: {
-              subjectId: invocation.subjectId,
-              securityRevision: Sessions.SecurityRevision.make('rev-1'),
-              credentials: [{ credentialId: credId, revision: Sessions.SecurityRevision.make('rev-1') }],
+              subjectId: challenge.revision.subjectId,
+              securityRevision: challenge.revision.securityRevision,
+              credentials,
             },
-            flowId,
-            bindingDigest: AuthSchema.TokenDigest.make(digest),
+            flowId: Sessions.AuthenticationFlowId.make(String(challenge.flowId)),
+            bindingDigest: challenge.bindingDigest,
             proofs: [
               {
                 method: 'session',
